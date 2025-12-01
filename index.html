@@ -6,26 +6,20 @@
     <title>Validar RG PC-SC (Mobile)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Cores de referência da bandeira de SC para a linha divisória */
-        .sc-red { background-color: #F12C37; } /* Vermelho forte */
-        .sc-yellow { background-color: #FFC91E; } /* Amarelo dourado */
-        .sc-green { background-color: #007C30; } /* Verde bandeira */
+        .sc-red { background-color: #F12C37; }
+        .sc-yellow { background-color: #FFC91E; }
+        .sc-green { background-color: #007C30; }
 
-        /* Cor principal da Polícia Civil (preto e cinza) */
-        .pcsc-text-dark {
-            color: #333333;
-        }
+        .pcsc-text-dark { color: #333333; }
 
-        /* Estilo para simular a foto de perfil (retângulo cinza) */
-        .profile-placeholder {
-            width: 100%; 
+        .profile-img {
+            width: 100%;
             height: 250px;
-            background-color: #e0e0e0;
-            margin-bottom: 1rem;
+            object-fit: cover;
             border-radius: 4px;
+            margin-bottom: 1rem;
         }
-        
-        /* Estilos para a estrutura de labels e valores */
+
         .info-label {
             font-size: 0.75rem;
             color: #6b7280;
@@ -37,9 +31,9 @@
             font-weight: 600;
             color: #1f2937;
             font-size: 0.875rem;
-            word-wrap: break-word; /* Garante que o texto quebre em telas pequenas */
+            word-wrap: break-word;
         }
-        .info-box-label { /* Estilo para os cards laterais */
+        .info-box-label {
             font-size: 0.7rem;
             color: #6b7280;
             text-transform: uppercase;
@@ -53,16 +47,14 @@
             margin-top: 2px;
         }
 
-        /* Classes Tailwind customizadas para responsividade */
         @media (max-width: 768px) {
-            /* Na versão mobile (tela menor que md), as colunas de info viram 2 ou 1 */
             .info-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            @media (max-width: 500px) {
-                 .info-grid {
-                    grid-template-columns: repeat(1, minmax(0, 1fr));
-                }
+        }
+        @media (max-width: 500px) {
+            .info-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
             }
         }
     </style>
@@ -73,9 +65,13 @@
         
         <header class="p-4 sm:p-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
-                 <h1 class="text-3xl sm:text-4xl font-bold pcsc-text-dark">Validar RG</h1>
-                <a href="https://delegaciavirtual.sc.gov.br/" target="_blank" class="text-sm text-gray-600 hover:text-pcsc-text-dark flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <h1 class="text-3xl sm:text-4xl font-bold pcsc-text-dark">Validar RG</h1>
+                
+                <!-- Voltar na MESMA aba -->
+                <a href="https://delegaciavirtual.sc.gov.br/" class="text-sm text-gray-600 hover:text-pcsc-text-dark flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
                     Voltar
                 </a>
             </div>
@@ -91,21 +87,27 @@
             
             <aside class="w-full md:w-1/4 p-4 border-b md:border-b-0 md:border-r border-gray-200 bg-gray-50">
                 <div class="flex flex-col items-center">
-                    <div class="profile-placeholder"></div>
                     
+                    <!-- FOTO AQUI -->
+                    <img src="agente223.png" alt="Foto do Agente" class="profile-img">
+
                     <div class="w-full mt-4 space-y-3">
 
                         <div class="flex items-center space-x-3 p-2 bg-white rounded-lg shadow-sm border border-gray-100">
-                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
                             <div>
-                                <div class="info-box-label">Cargo/Nível Funcional</div>
+                                <div class="info-box-label">Cargo/Nível</div>
                                 <div class="info-box-value">Invest. NV 1</div>
                             </div>
                         </div>
                         
                         <div class="grid grid-cols-2 gap-3">
-                             <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm border border-gray-100">
-                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            <div class="flex items-center space-x-2 p-2 bg-white rounded-lg shadow-sm border border-gray-100">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
                                 <div>
                                     <div class="info-box-label">Sexo</div>
                                     <div class="info-box-value">Masculino</div>
@@ -113,7 +115,9 @@
                             </div>
 
                             <div class="flex items-center space-x-2 p-2 bg-red-500 text-white rounded-lg shadow-sm">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 00-6.364 0z"></path>
+                                </svg>
                                 <div>
                                     <div class="info-box-label text-white">Sangue</div>
                                     <div class="info-box-value text-white">O+</div>
@@ -126,7 +130,7 @@
             </aside>
 
             <main class="w-full md:w-3/4 p-4 sm:p-6">
-                
+
                 <div class="mb-4">
                     <div class="text-xs sm:text-sm font-light text-gray-500">Polícia Civil do Estado de Santa Catarina</div>
                     <div class="text-xs sm:text-sm font-mono text-gray-700 mt-1 mb-2">
@@ -155,11 +159,11 @@
 
                     <div>
                         <div class="info-label">Unidade Lotação</div>
-                        <div class="info-value">13ª Delegacia Regional de Polícia/DRP</div>
+                        <div class="info-value">Secretaria de Estado da Segurança Pública/SSP/SC</div>
                     </div>
                     <div>
                         <div class="info-label">Situação Funcional</div>
-                        <div class="info-value">CESSÃO GOV FEDERAL</div>
+                        <div class="info-value">Assessoria de Comunicação Social/ASCOM</div>
                     </div>
                     <div>
                         <div class="info-label">NIS (PIS/PASEP)</div>
@@ -175,7 +179,7 @@
                         <div class="info-value">07595 *************</div>
                     </div>
                     <div>
-                        <div class="info-label">Numero RG</div>
+                        <div class="info-label">Número RG</div>
                         <div class="info-value">MG 19 *****</div>
                     </div>
 
@@ -196,8 +200,6 @@
                         <div class="info-label">CPF</div>
                         <div class="info-value">143.8 ********</div>
                     </div>
-                    <div class="hidden sm:block"></div>
-                    <div class="hidden sm:block"></div> 
                 </div>
 
                 <hr class="my-4 border-gray-200" />
@@ -206,36 +208,34 @@
                     <h3 class="text-base font-bold text-gray-800 mb-2">Porte de Armas</h3>
                     <div class="space-y-1 text-sm text-gray-800">
                         <div class="font-normal text-gray-700">Validade do porte de arma</div>
-                        <div class="font-bold text-black uppercase ml-0 sm:ml-2">PERMANENTE</div>
+                        <div class="font-bold text-black uppercase">PERMANENTE</div>
                         
                         <div class="font-normal text-gray-700 pt-1">Abrangência do Porte</div>
-                        <div class="font-bold text-black uppercase ml-0 sm:ml-2">NACIONAL</div>
+                        <div class="font-bold text-black uppercase">NACIONAL</div>
                     </div>
                 </div>
 
                 <div class="mb-4">
                     <h3 class="text-base font-bold text-gray-800 mb-2">e-CRAF - Certificado Digital de Registro de Arma de Fogo</h3>
-                    <p class="text-sm text-gray-800 italic">
-                        Não há registros de armas particulares
-                    </p>
+                    <p class="text-sm text-gray-800 italic">Não há registros de armas particulares</p>
                 </div>
                 
                 <div class="mb-4">
                     <h3 class="text-base font-bold text-gray-800 mb-2">Cautela Fixa de Arma de Fogo - CFAF</h3>
-                    <p class="text-sm text-blue-600 font-semibold">
-                        Autorização para Cautela Fixa de Arma de Fogo - CFAF
-                    </p>
+                    <p class="text-sm text-blue-600 font-semibold">Autorização para Cautela Fixa de Arma de Fogo - CFAF</p>
                 </div>
-                
+
                 <hr class="my-4 border-gray-200" />
 
                 <div class="p-3 bg-green-50 border border-green-300 rounded-lg flex items-center space-x-3">
-                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
                     <div class="text-sm font-bold text-green-700">
                         FUNCIONAL VÁLIDA E ATIVA
                     </div>
                 </div>
-                
+
             </main>
         </div>
     </div>
